@@ -104,3 +104,10 @@ deploy:
   type: 'git'
   repo: https://github.com/iloveMIKASA555/blog
   branch: main
+
+# Local search
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html

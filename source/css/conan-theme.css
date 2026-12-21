@@ -1,0 +1,1785 @@
+/* ==========================================================================
+   Detective Conan × Butterfly — Custom Visual Theme
+   Palette: Midnight Navy / Blazer Blue / Bowtie Red / Detective Gold
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --conan-navy: #0f1b3d;
+  --conan-navy-2: #162552;
+  --conan-blue: #1e3a8a;
+  --conan-blue-light: #3b6fd4;
+  --conan-red: #d7263d;
+  --conan-red-dark: #a81b2d;
+  --conan-gold: #f5b942;
+  --conan-paper: #f2f5fb;
+  --conan-card: rgba(255, 255, 255, 0.88);
+  --conan-border: rgba(30, 58, 138, 0.12);
+  --conan-text: #1b2438;
+  --conan-text-soft: #5f6b86;
+  --conan-shadow: 0 10px 30px -14px rgba(15, 27, 61, 0.28), 0 2px 8px rgba(15, 27, 61, 0.05);
+  --conan-shadow-lg: 0 28px 60px -24px rgba(15, 27, 61, 0.42), 0 8px 20px rgba(15, 27, 61, 0.1);
+  --conan-radius: 20px;
+  --conan-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --conan-gradient: linear-gradient(135deg, var(--conan-blue) 0%, var(--conan-navy) 55%, var(--conan-red) 135%);
+  --conan-gradient-accent: linear-gradient(90deg, var(--conan-blue), var(--conan-red) 58%, var(--conan-gold));
+  --conan-nav-h: 64px;
+  --conan-serif: 'Playfair Display', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --conan-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Butterfly token overrides (light) */
+  --global-bg: #f2f5fb;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --font-color: #1b2438;
+  --text-highlight-color: #101a33;
+  --card-meta: #64708c;
+  --card-box-shadow: var(--conan-shadow);
+  --card-hover-box-shadow: var(--conan-shadow-lg);
+  --mark-bg: rgba(7, 12, 28, 0.45);
+  --btn-bg: rgba(30, 58, 138, 0.08);
+  --btn-color: #1e3a8a;
+  --btn-hover-color: #d7263d;
+  --scrollbar-color: #1e3a8a;
+  --preloader-bg: #0a1330;
+  --preloader-color: #ffffff;
+  --search-bg: rgba(255, 255, 255, 0.94);
+  --search-input-color: #1b2438;
+  --search-a-color: #1e3a8a;
+  --light-grey: rgba(255, 255, 255, 0.8);
+  --dark-grey: rgba(15, 27, 61, 0.25);
+  --text-bg-hover: rgba(30, 58, 138, 0.75);
+  --blockquote-bg: rgba(30, 58, 138, 0.06);
+  --blockquote-color: #2b3550;
+  --toc-link-color: #64708c;
+}
+
+[data-theme='dark'] {
+  --conan-paper: #070c18;
+  --conan-card: rgba(15, 24, 48, 0.8);
+  --conan-border: rgba(120, 160, 255, 0.14);
+  --conan-text: #e8eefb;
+  --conan-text-soft: #93a4c7;
+  --conan-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.72), 0 2px 10px rgba(0, 0, 0, 0.35);
+  --conan-shadow-lg: 0 28px 70px -24px rgba(0, 0, 0, 0.88), 0 10px 24px rgba(0, 0, 0, 0.45);
+
+  /* Butterfly token overrides (dark) */
+  --global-bg: #070c18;
+  --card-bg: rgba(15, 24, 48, 0.8);
+  --font-color: rgba(232, 238, 251, 0.86);
+  --text-highlight-color: #ffffff;
+  --card-meta: #93a4c7;
+  --card-box-shadow: var(--conan-shadow);
+  --card-hover-box-shadow: var(--conan-shadow-lg);
+  --mark-bg: rgba(4, 8, 20, 0.6);
+  --btn-bg: rgba(255, 255, 255, 0.07);
+  --btn-color: #e8eefb;
+  --btn-hover-color: #d7263d;
+  --light-grey: rgba(232, 238, 251, 0.78);
+  --dark-grey: rgba(232, 238, 251, 0.18);
+  --white: #ffffff;
+  --scrollbar-color: #d7263d;
+  --preloader-bg: #070c18;
+  --preloader-color: #ffffff;
+  --search-bg: rgba(12, 20, 42, 0.94);
+  --search-input-color: #e8eefb;
+  --search-a-color: #e8eefb;
+  --text-bg-hover: rgba(215, 38, 61, 0.7);
+  --blockquote-bg: rgba(255, 255, 255, 0.045);
+  --blockquote-color: rgba(232, 238, 251, 0.82);
+  --toc-link-color: rgba(232, 238, 251, 0.62);
+  --tab-button-bg: rgba(255, 255, 255, 0.05);
+  --tab-button-color: #e8eefb;
+  --btn-default-color: #ffffff;
+  --default-bg-color: #0f1b3d;
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base, scrollbar, selection, motion primitives
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: var(--conan-paper) !important;
+  background-image:
+    radial-gradient(circle at 10% 6%, rgba(30, 58, 138, 0.1), transparent 36%),
+    radial-gradient(circle at 90% 2%, rgba(215, 38, 61, 0.08), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(245, 185, 66, 0.09), transparent 44%),
+    radial-gradient(rgba(30, 58, 138, 0.14) 1px, transparent 1.3px);
+  background-size: auto, auto, auto, 26px 26px;
+  background-attachment: fixed;
+  color: var(--font-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+[data-theme='dark'] body {
+  background-color: #070c18 !important;
+  background-image:
+    radial-gradient(circle at 10% 4%, rgba(59, 111, 212, 0.16), transparent 36%),
+    radial-gradient(circle at 90% 0%, rgba(215, 38, 61, 0.12), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(245, 185, 66, 0.06), transparent 46%),
+    radial-gradient(rgba(120, 160, 255, 0.09) 1px, transparent 1.3px);
+  background-size: auto, auto, auto, 26px 26px;
+}
+
+::selection {
+  background: var(--conan-gold);
+  color: var(--conan-navy);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--conan-blue), var(--conan-red)) padding-box;
+  background-clip: padding-box;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--conan-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Reading progress bar */
+#conan-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--conan-blue), var(--conan-red) 58%, var(--conan-gold));
+  box-shadow: 0 0 14px rgba(215, 38, 61, 0.5);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.08s linear;
+  pointer-events: none;
+}
+
+/* Scroll reveal (gated behind html.conan-js so content stays visible without JS) */
+html.conan-js .conan-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.85s var(--conan-ease),
+    transform 0.85s var(--conan-ease);
+  transition-delay: var(--conan-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.conan-js .conan-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page enter (CSS view transitions where supported) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* --------------------------------------------------------------------------
+   3. Preloader — Conan magnifying glass
+   -------------------------------------------------------------------------- */
+#loading-box .loading-left-bg,
+#loading-box .loading-right-bg {
+  background-color: #0a1330 !important;
+  background-image: none !important;
+  transition: transform 0.85s var(--conan-ease) !important;
+}
+#loading-box {
+  position: relative;
+  z-index: 1005;
+}
+#loading-box .spinner-box {
+  flex-direction: column;
+  gap: 26px;
+}
+#loading-box .spinner-box .configure-border-1,
+#loading-box .spinner-box .configure-border-2 {
+  display: none !important;
+}
+#loading-box .spinner-box .loading-word {
+  position: absolute;
+  top: calc(50% + 36px);
+  left: 0;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.28em;
+  text-align: center;
+  animation: conan-pulse 1.8s ease-in-out infinite;
+}
+#loading-box .spinner-box::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 66px);
+  left: calc(50% - 30px);
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 4px solid var(--conan-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 26px rgba(245, 185, 66, 0.4), inset 0 0 12px rgba(245, 185, 66, 0.18);
+  animation: conan-magnify 1.8s var(--conan-ease) infinite;
+}
+#loading-box .spinner-box::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 22px);
+  left: calc(50% + 10px);
+  width: 6px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--conan-red), var(--conan-gold));
+  transform: rotate(-45deg);
+  transform-origin: top center;
+  animation: conan-magnify 1.8s var(--conan-ease) infinite;
+}
+
+@keyframes conan-magnify {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8px, 6px, 0) scale(1.06);
+  }
+}
+#loading-box .spinner-box::after {
+  animation-name: conan-magnify-handle;
+}
+@keyframes conan-magnify-handle {
+  0%,
+  100% {
+    transform: rotate(-45deg) translate3d(0, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: rotate(-45deg) translate3d(4px, 3px, 0) scaleY(1.08);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Navbar — glass detective bar
+   -------------------------------------------------------------------------- */
+#nav {
+  height: var(--conan-nav-h);
+  padding: 0 clamp(16px, 4vw, 48px);
+  font-size: 15px;
+  background: linear-gradient(180deg, rgba(6, 11, 28, 0.62), rgba(6, 11, 28, 0));
+  border-bottom: 1px solid transparent;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  transition:
+    background 0.45s var(--conan-ease),
+    border-color 0.45s var(--conan-ease),
+    box-shadow 0.45s var(--conan-ease),
+    transform 0.5s var(--conan-ease),
+    opacity 0.5s var(--conan-ease);
+}
+#nav.conan-scrolled {
+  background: rgba(9, 15, 36, 0.86);
+  border-bottom-color: rgba(245, 185, 66, 0.18);
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.65);
+}
+html:not([data-theme='dark']) #nav.conan-scrolled {
+  background: rgba(255, 255, 255, 0.8);
+  border-bottom-color: rgba(30, 58, 138, 0.1);
+  box-shadow: 0 14px 34px -20px rgba(15, 27, 61, 0.3);
+}
+
+/* Brand */
+#nav #blog-info {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+#nav #blog-info .nav-site-title {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+#nav #blog-info .site-icon {
+  width: 38px;
+  height: 38px;
+  margin-right: 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--conan-gold);
+  box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.2), 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.55s var(--conan-ease), box-shadow 0.4s ease;
+}
+#nav #blog-info .nav-site-title:hover .site-icon {
+  transform: rotate(-10deg) scale(1.08);
+  box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.35), 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+#nav #blog-info .site-name {
+  font-family: var(--conan-serif);
+  font-weight: 800;
+  font-size: 1.22em;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  transition: color 0.3s ease;
+}
+html:not([data-theme='dark']) #nav.conan-scrolled #blog-info .site-name {
+  color: var(--conan-navy);
+  text-shadow: none;
+}
+#nav #blog-info .nav-page-title {
+  margin-left: 18px;
+}
+#nav #blog-info .nav-page-title > :first-child {
+  font-size: 0.94em;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Menu links */
+#nav #menus {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 1em;
+}
+#nav .menus_items {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+}
+#nav .menus_items .menus_item {
+  padding: 0;
+}
+#nav .menus_item > a.site-page {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 0.93em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: none;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+#nav .menus_item > a.site-page i {
+  font-size: 0.9em;
+  opacity: 0.85;
+  transition: transform 0.4s var(--conan-ease);
+}
+#nav .menus_item > a.site-page::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--conan-red), var(--conan-gold));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s var(--conan-ease);
+}
+#nav .menus_item > a.site-page:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+#nav .menus_item > a.site-page:hover i {
+  transform: translateY(-2px) scale(1.08);
+}
+#nav .menus_item > a.site-page:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+html:not([data-theme='dark']) #nav.conan-scrolled .menus_item > a.site-page,
+html:not([data-theme='dark']) #nav.conan-scrolled #search-button .search,
+html:not([data-theme='dark']) #nav.conan-scrolled #toggle-menu .site-page,
+html:not([data-theme='dark']) #nav.conan-scrolled .nav-page-title .site-name {
+  color: #1d2944;
+}
+html:not([data-theme='dark']) #nav.conan-scrolled .menus_item > a.site-page:hover {
+  color: var(--conan-red);
+  background: rgba(30, 58, 138, 0.06);
+}
+
+/* Search pill */
+#nav #search-button .search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.86em;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.4s var(--conan-ease);
+}
+#nav #search-button .search:hover {
+  background: var(--conan-red);
+  border-color: transparent;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px rgba(215, 38, 61, 0.75);
+}
+#nav #search-button .search i {
+  font-size: 0.9em;
+}
+#nav #search-button .search span:not(.site-page) {
+  display: inline;
+}
+html:not([data-theme='dark']) #nav.conan-scrolled #search-button .search {
+  background: rgba(30, 58, 138, 0.06);
+  border-color: rgba(30, 58, 138, 0.12);
+}
+
+/* Toggle menu (mobile) */
+#nav #toggle-menu .site-page {
+  color: #ffffff;
+  font-size: 1.1em;
+}
+html:not([data-theme='dark']) #nav.conan-scrolled #toggle-menu .site-page {
+  color: #1d2944;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero — full-screen key visual
+   -------------------------------------------------------------------------- */
+#page-header {
+  position: relative;
+}
+#page-header.full_page {
+  height: 100vh;
+  min-height: 620px;
+  max-height: 1000px;
+  background-attachment: scroll !important;
+  background-position: center calc(50% + var(--conan-parallax, 0px));
+  background-size: cover;
+  background-color: #0a1330;
+}
+#page-header.full_page::before {
+  display: block !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(96deg, rgba(5, 10, 26, 0.9) 0%, rgba(7, 14, 36, 0.72) 30%, rgba(9, 17, 44, 0.34) 55%, rgba(9, 17, 44, 0.02) 82%),
+    linear-gradient(180deg, rgba(4, 8, 22, 0.62) 0%, transparent 22%, transparent 70%, rgba(4, 8, 22, 0.62) 100%) !important;
+  z-index: 1;
+  pointer-events: none;
+}
+#page-header .conan-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#page-header.full_page #site-info {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 clamp(24px, 8vw, 120px) !important;
+  width: 100%;
+  text-align: left;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+}
+
+#page-header.full_page #site-title {
+  margin: 0 !important;
+  max-width: 14ch;
+  color: #ffffff !important;
+  font-family: var(--conan-serif) !important;
+  font-size: clamp(2.6rem, 6.4vw, 5.1rem) !important;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.06;
+  text-align: left !important;
+  text-shadow: 0 14px 44px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible;
+  animation: conan-fade-up 0.9s var(--conan-ease) 0.1s both;
+}
+#page-header.full_page #site-title::after {
+  content: '';
+  display: block;
+  width: 86px;
+  height: 5px;
+  margin-top: 22px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--conan-red), var(--conan-gold));
+  box-shadow: 0 0 22px rgba(215, 38, 61, 0.55);
+}
+#page-header.full_page #site-subtitle {
+  margin-top: 18px;
+  max-width: 34em;
+  min-height: 1.7em;
+  color: rgba(255, 255, 255, 0.84) !important;
+  font-family: 'Noto Serif SC', 'Songti SC', var(--conan-serif);
+  font-size: clamp(1.05rem, 2vw, 1.5rem) !important;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  text-align: left !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55) !important;
+  animation: conan-fade-up 0.9s var(--conan-ease) 0.2s both;
+}
+#site-subtitle .typed-cursor {
+  color: var(--conan-gold);
+  font-weight: 400;
+}
+
+#page-header.full_page #site_social_icons {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 0 !important;
+  text-align: left !important;
+  animation: conan-fade-up 0.9s var(--conan-ease) 0.3s both;
+}
+#page-header.full_page #site_social_icons .social-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 !important;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff !important;
+  font-size: 18px !important;
+  text-shadow: none !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.45s var(--conan-ease), background 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+}
+#page-header.full_page #site_social_icons .social-icon i {
+  color: #ffffff !important;
+}
+#page-header.full_page #site_social_icons .social-icon:hover {
+  background: var(--conan-red);
+  border-color: transparent;
+  transform: translateY(-4px) rotate(-8deg);
+  box-shadow: 0 14px 26px -10px rgba(215, 38, 61, 0.75);
+}
+
+/* Scroll-down indicator */
+#page-header.full_page #scroll-down {
+  bottom: 26px;
+  z-index: 4;
+}
+#page-header.full_page #scroll-down .scroll-down-effects {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+  font-size: 20px !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: conan-bounce 2.2s var(--conan-ease) infinite;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+#page-header.full_page #scroll-down:hover .scroll-down-effects {
+  background: var(--conan-red);
+  border-color: transparent;
+}
+
+/* Non-home headers (post / archive / page) */
+#page-header.post-bg,
+#page-header.not-home-page {
+  height: 420px;
+  background-color: #0a1330;
+  background-position: center 32%;
+}
+#page-header.post-bg::before,
+#page-header.not-home-page::before {
+  display: block !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(180deg, rgba(4, 8, 22, 0.66) 0%, rgba(4, 8, 22, 0.3) 36%, rgba(4, 8, 22, 0.86) 100%),
+    linear-gradient(90deg, rgba(10, 19, 48, 0.35), transparent 60%) !important;
+  z-index: 1;
+  pointer-events: none;
+}
+#page-header #post-info,
+#page-header #page-site-info {
+  z-index: 3;
+}
+#page-header #post-info .post-title {
+  position: relative;
+  color: #ffffff;
+  font-family: var(--conan-serif);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.25;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+#page-header #post-info #post-meta,
+#page-header #post-info #post-meta a {
+  color: rgba(255, 255, 255, 0.78);
+}
+#page-header #post-info #post-meta .post-meta-icon {
+  color: var(--conan-gold);
+}
+#page-header #page-site-info {
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+#page-header #page-site-info #site-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--conan-serif);
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   6. Homepage — article cards (layout 5)
+   -------------------------------------------------------------------------- */
+.layout {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+#recent-posts .recent-post-item {
+  position: relative;
+  margin-bottom: 26px !important;
+  border: 1px solid var(--conan-border);
+  border-radius: var(--conan-radius) !important;
+  background: var(--conan-card);
+  box-shadow: var(--conan-shadow);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    transform 0.55s var(--conan-ease),
+    box-shadow 0.55s var(--conan-ease),
+    border-color 0.4s ease;
+  cursor: pointer;
+}
+#recent-posts .recent-post-item:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--conan-shadow-lg);
+  border-color: rgba(215, 38, 61, 0.35);
+}
+#recent-posts .recent-post-item .post_cover {
+  height: 22em !important;
+}
+#recent-posts .recent-post-item .post_cover::before {
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(180deg, rgba(7, 13, 33, 0.12) 0%, rgba(7, 13, 33, 0.26) 34%, rgba(7, 13, 33, 0.88) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: opacity 0.5s ease;
+}
+#recent-posts .recent-post-item .post-bg {
+  transition: transform 1.1s var(--conan-ease), filter 0.5s ease;
+}
+#recent-posts .recent-post-item:hover .post-bg {
+  transform: scale(1.08);
+}
+#recent-posts .recent-post-item > .recent-post-info {
+  justify-content: flex-end !important;
+  min-height: 22em !important;
+  padding: 36px 40px !important;
+}
+#recent-posts .recent-post-info > .article-title {
+  color: #ffffff !important;
+  font-family: var(--conan-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease, transform 0.45s var(--conan-ease);
+}
+#recent-posts .recent-post-item:hover .article-title {
+  color: var(--conan-gold) !important;
+  transform: translateX(4px);
+}
+#recent-posts .recent-post-info > .article-meta-wrap {
+  margin: 10px 0 8px;
+  color: rgba(255, 255, 255, 0.74);
+}
+#recent-posts .recent-post-info > .article-meta-wrap i {
+  color: var(--conan-gold);
+}
+#recent-posts .recent-post-info > .article-meta-wrap a {
+  color: rgba(255, 255, 255, 0.78);
+}
+#recent-posts .recent-post-info > .content {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  -webkit-line-clamp: 2;
+}
+
+/* Pagination */
+#pagination .page-number,
+#pagination .prev,
+#pagination .next,
+#pagination .extend {
+  border-radius: 999px !important;
+  transition: transform 0.35s var(--conan-ease), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+#pagination .page-number.current {
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 20px -10px rgba(215, 38, 61, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   7. Sidebar widgets — detective dossier cards
+   -------------------------------------------------------------------------- */
+#aside-content .card-widget {
+  position: relative;
+  margin-bottom: 22px !important;
+  border: 1px solid var(--conan-border);
+  border-radius: var(--conan-radius) !important;
+  background: var(--conan-card) !important;
+  box-shadow: var(--conan-shadow) !important;
+  overflow: hidden;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  transition: transform 0.5s var(--conan-ease), box-shadow 0.5s var(--conan-ease), border-color 0.4s ease;
+}
+#aside-content .card-widget::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--conan-gradient-accent);
+  opacity: 0.9;
+}
+#aside-content .card-widget:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--conan-shadow-lg) !important;
+  border-color: rgba(215, 38, 61, 0.22);
+}
+#aside-content .sticky_layout {
+  top: calc(var(--conan-nav-h) + 20px) !important;
+}
+
+#aside-content .item-headline {
+  display: flex;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--conan-border);
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+#aside-content .item-headline i {
+  color: var(--conan-red);
+}
+#aside-content .item-headline span {
+  margin-left: 7px;
+}
+
+/* Author card */
+#aside-content .card-info .avatar-img {
+  position: relative;
+  display: inline-block;
+  margin: 6px auto 14px;
+  width: 116px;
+  height: 116px;
+}
+#aside-content .card-info .avatar-img::before {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(215, 38, 61, 0.55);
+  animation: conan-spin 24s linear infinite;
+  pointer-events: none;
+}
+#aside-content .card-info .avatar-img::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--conan-gold);
+  box-shadow: 0 0 0 3px var(--card-bg), 0 0 14px rgba(245, 185, 66, 0.75);
+  pointer-events: none;
+}
+#aside-content .card-info .avatar-img img {
+  width: 116px !important;
+  height: 116px !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  border: 3px solid #ffffff !important;
+  box-shadow: 0 0 0 3px var(--conan-red), 0 14px 28px -10px rgba(15, 27, 61, 0.5) !important;
+  transition: transform 0.7s var(--conan-ease), box-shadow 0.5s var(--conan-ease) !important;
+}
+[data-theme='dark'] #aside-content .card-info .avatar-img img {
+  border-color: #101a36 !important;
+}
+#aside-content .card-info .avatar-img:hover img {
+  transform: scale(1.06) rotate(-4deg) !important;
+  box-shadow: 0 0 0 3px var(--conan-gold), 0 18px 34px -10px rgba(15, 27, 61, 0.55) !important;
+}
+#aside-content .author-info-name {
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-size: 1.48em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+#aside-content .author-info-description {
+  margin-top: 4px;
+  color: var(--conan-text-soft);
+  font-size: 0.92em;
+  line-height: 1.7;
+}
+#aside-content .card-info .card-info-social-icons {
+  display: none;
+}
+#aside-content .card-info .site-data {
+  margin: 16px 0 6px;
+}
+#aside-content .card-info .site-data a {
+  transition: transform 0.4s var(--conan-ease);
+}
+#aside-content .card-info .site-data a:hover {
+  transform: translateY(-3px);
+}
+#aside-content .card-info .site-data .headline {
+  color: var(--conan-text-soft);
+  font-size: 0.82em;
+  letter-spacing: 0.06em;
+}
+#aside-content .card-info .site-data .length-num {
+  color: var(--conan-blue);
+  font-family: var(--conan-serif);
+  font-weight: 800;
+}
+[data-theme='dark'] #aside-content .card-info .site-data .length-num {
+  color: var(--conan-gold);
+}
+#aside-content #card-info-btn {
+  margin-top: 14px;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, var(--conan-blue), var(--conan-navy)) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 24px -12px rgba(30, 58, 138, 0.8);
+  transition: transform 0.45s var(--conan-ease), box-shadow 0.45s var(--conan-ease), background 0.3s ease;
+}
+#aside-content #card-info-btn:hover {
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark)) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -12px rgba(215, 38, 61, 0.8);
+}
+
+/* Announcement */
+#aside-content .card-announcement .announcement_content {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--conan-gold);
+  border-radius: 10px;
+  background: rgba(245, 185, 66, 0.09);
+  color: var(--conan-text-soft);
+  line-height: 1.8;
+}
+
+/* Recent posts / archives lists */
+#aside-content .aside-list > .aside-list-item {
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--conan-border);
+}
+#aside-content .aside-list > .aside-list-item:not(:last-child) {
+  border-bottom: 1px dashed var(--conan-border);
+}
+#aside-content .aside-list-item .thumbnail {
+  border-radius: 10px !important;
+  box-shadow: 0 6px 14px -8px rgba(15, 27, 61, 0.45);
+}
+#aside-content .aside-list-item .content .title,
+#aside-content .aside-list-item .content .name {
+  color: var(--text-highlight-color);
+  font-weight: 500;
+  transition: color 0.3s ease, transform 0.35s var(--conan-ease);
+}
+#aside-content .aside-list-item:hover .content .title {
+  color: var(--conan-red);
+  transform: translateX(3px);
+}
+#aside-content .aside-list-item .content time {
+  color: var(--conan-text-soft);
+  font-family: var(--conan-mono);
+  font-size: 0.78em;
+}
+#aside-content .card-archives .card-archive-list-link {
+  border-radius: 10px;
+  transition: background 0.3s ease, color 0.3s ease, padding-left 0.35s var(--conan-ease);
+}
+#aside-content .card-archives .card-archive-list-link:hover {
+  padding-left: 8px;
+  background: rgba(30, 58, 138, 0.07);
+  color: var(--conan-red);
+}
+#aside-content .card-tag-cloud a {
+  margin: 3px;
+  padding: 4px 11px !important;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.07);
+  color: var(--conan-blue);
+  font-size: 0.86em !important;
+  transition: transform 0.35s var(--conan-ease), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+[data-theme='dark'] #aside-content .card-tag-cloud a {
+  background: rgba(255, 255, 255, 0.06);
+  color: #c9d8ff;
+}
+#aside-content .card-tag-cloud a:hover {
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark)) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -8px rgba(215, 38, 61, 0.7);
+}
+
+/* Web info */
+#aside-content .webinfo-item {
+  padding: 5px 0;
+  color: var(--conan-text-soft);
+}
+#aside-content .webinfo-item .item-count {
+  color: var(--text-highlight-color);
+  font-family: var(--conan-mono);
+  font-weight: 600;
+}
+#aside-content #runtimeshow {
+  color: var(--conan-red);
+}
+
+/* TOC */
+#card-toc .toc-content .toc-link:hover {
+  color: var(--conan-red) !important;
+}
+#card-toc .toc-content .toc-link.active {
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark)) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: 0 6px 14px -8px rgba(215, 38, 61, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   8. Post & page content
+   -------------------------------------------------------------------------- */
+/* The outer #post wrapper is made transparent; the article is the card */
+.layout > #post {
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: none;
+}
+#article-container {
+  padding: clamp(26px, 4vw, 48px) !important;
+  border: 1px solid var(--conan-border);
+  border-radius: var(--conan-radius) !important;
+  background: var(--conan-card) !important;
+  box-shadow: var(--conan-shadow) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  font-size: 1.01rem;
+  line-height: 1.9;
+}
+#page,
+#archive {
+  padding: clamp(26px, 4vw, 46px) !important;
+  border: 1px solid var(--conan-border) !important;
+  border-radius: var(--conan-radius) !important;
+  background: var(--conan-card) !important;
+  box-shadow: var(--conan-shadow) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+#article-container.post-content h2,
+#article-container.post-content h3 {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--conan-border);
+  transition: padding-left 0.35s var(--conan-ease), color 0.3s ease;
+}
+#article-container.post-content h2::before,
+#article-container.post-content h3::before {
+  color: var(--conan-red) !important;
+  transition: color 0.3s ease, transform 0.4s var(--conan-ease);
+}
+#article-container.post-content h2:hover::before,
+#article-container.post-content h3:hover::before {
+  color: var(--conan-gold) !important;
+  transform: rotate(-12deg) scale(1.08);
+}
+#article-container p {
+  color: var(--font-color);
+}
+#article-container a {
+  color: var(--conan-blue);
+  text-decoration: none;
+  background-image: linear-gradient(var(--conan-red), var(--conan-red));
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1.5px;
+  transition: color 0.3s ease, background-size 0.4s var(--conan-ease);
+}
+[data-theme='dark'] #article-container a {
+  color: #8fb4ff;
+}
+#article-container a:hover {
+  color: var(--conan-red);
+  text-decoration: none;
+  background-size: 100% 1.5px;
+}
+#article-container .headerlink {
+  background-image: none;
+  color: var(--conan-border);
+}
+#article-container blockquote {
+  position: relative;
+  margin: 22px 0;
+  padding: 18px 22px 18px 24px;
+  border-left: 4px solid var(--conan-red);
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.07), rgba(215, 38, 61, 0.05));
+  color: var(--font-color);
+  box-shadow: inset 0 0 0 1px rgba(30, 58, 138, 0.05);
+}
+#article-container blockquote::before {
+  color: rgba(215, 38, 61, 0.28) !important;
+}
+#article-container blockquote p {
+  margin: 0 0 6px;
+  color: inherit;
+}
+#article-container blockquote p:last-child {
+  margin-bottom: 0;
+}
+#article-container :not(pre) > code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(215, 38, 61, 0.08);
+  color: var(--conan-red);
+  font-family: var(--conan-mono);
+  font-size: 0.88em;
+  font-weight: 500;
+}
+[data-theme='dark'] #article-container :not(pre) > code {
+  background: rgba(245, 185, 66, 0.1);
+  color: var(--conan-gold);
+}
+#article-container figure.highlight {
+  margin: 22px 0;
+  border: 1px solid rgba(120, 160, 255, 0.12);
+  border-radius: 14px;
+  background: #0b1226;
+  box-shadow: 0 16px 34px -20px rgba(7, 12, 28, 0.75);
+  overflow: hidden;
+}
+#article-container figure.highlight table {
+  border: none;
+}
+#article-container figure.highlight .gutter {
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+#article-container figure.highlight pre {
+  background: transparent !important;
+  font-family: var(--conan-mono);
+}
+#article-container img {
+  border-radius: 14px;
+  box-shadow: 0 14px 30px -18px rgba(15, 27, 61, 0.45);
+  transition: transform 0.6s var(--conan-ease), box-shadow 0.6s var(--conan-ease);
+}
+#article-container img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 42px -20px rgba(15, 27, 61, 0.5);
+}
+#article-container hr {
+  height: 2px;
+  border: none;
+  background: linear-gradient(90deg, transparent, var(--conan-blue), var(--conan-red), var(--conan-gold), transparent);
+  opacity: 0.55;
+}
+#article-container ul > li::marker,
+#article-container ol > li::marker {
+  color: var(--conan-red);
+}
+#article-container table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+#article-container th {
+  background: rgba(30, 58, 138, 0.08);
+  color: var(--text-highlight-color);
+}
+
+/* Post copyright card */
+#post .post-copyright {
+  position: relative;
+  margin-top: 22px;
+  padding: 20px 24px;
+  border: 1px dashed rgba(30, 58, 138, 0.28);
+  border-radius: 16px;
+  background: var(--conan-card);
+  box-shadow: var(--conan-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.45s var(--conan-ease), box-shadow 0.45s var(--conan-ease);
+}
+#post .post-copyright:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--conan-shadow-lg);
+}
+#post .post-copyright .post-copyright-meta {
+  color: var(--conan-red);
+}
+#post .post-copyright .post-copyright-info a {
+  color: var(--conan-blue);
+  word-break: break-all;
+}
+[data-theme='dark'] #post .post-copyright .post-copyright-info a {
+  color: #8fb4ff;
+}
+
+/* Tag pills & share */
+#post .tag_share .post-meta__tags {
+  padding: 4px 14px;
+  border: 1px solid rgba(30, 58, 138, 0.25);
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.05);
+  color: var(--conan-blue);
+  transition: transform 0.35s var(--conan-ease), background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+[data-theme='dark'] #post .tag_share .post-meta__tags {
+  border-color: rgba(140, 175, 255, 0.3);
+  background: rgba(140, 175, 255, 0.08);
+  color: #a9c4ff;
+}
+#post .tag_share .post-meta__tags:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark));
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+#post .social-share a,
+#post .post-share .social-share-icon {
+  transition: transform 0.35s var(--conan-ease), opacity 0.3s ease;
+}
+#post .social-share a:hover {
+  transform: translateY(-3px);
+}
+
+/* Related posts */
+.relatedPosts {
+  margin-top: 22px;
+  padding: 26px 28px;
+  border: 1px solid var(--conan-border);
+  border-radius: var(--conan-radius);
+  background: var(--conan-card);
+  box-shadow: var(--conan-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.relatedPosts > .headline {
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.relatedPosts-list > div {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.45s var(--conan-ease), box-shadow 0.45s var(--conan-ease);
+}
+.relatedPosts-list > div:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -18px rgba(15, 27, 61, 0.5);
+}
+.relatedPosts-list .content .title {
+  font-family: var(--conan-serif);
+  font-weight: 600;
+}
+
+/* Post pagination */
+#pagination.pagination-post {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--conan-shadow);
+}
+#pagination.pagination-post a {
+  transition: filter 0.3s ease, transform 0.45s var(--conan-ease);
+}
+#pagination.pagination-post a:hover {
+  filter: brightness(1.08);
+}
+
+/* --------------------------------------------------------------------------
+   9. Archive, tags, about page
+   -------------------------------------------------------------------------- */
+#archive .article-sort-title,
+#tag .article-sort-title {
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 800;
+}
+#archive .article-sort-title::after {
+  background: linear-gradient(180deg, var(--conan-red), var(--conan-gold));
+}
+#archive .article-sort {
+  border-left-color: rgba(30, 58, 138, 0.22);
+}
+#archive .article-sort-item::before {
+  border-color: var(--conan-red);
+  background: var(--conan-card);
+  transition: transform 0.4s var(--conan-ease), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#archive .article-sort-item:hover::before {
+  border-color: var(--conan-gold);
+  transform: scale(1.25);
+  box-shadow: 0 0 0 4px rgba(245, 185, 66, 0.18);
+}
+#archive .article-sort-title::before {
+  border-color: var(--conan-red);
+  background: var(--conan-card);
+}
+#archive .article-sort-item.year {
+  color: var(--conan-blue);
+  font-family: var(--conan-serif);
+  font-weight: 800;
+}
+[data-theme='dark'] #archive .article-sort-item.year {
+  color: var(--conan-gold);
+}
+#archive .article-sort-item-img {
+  border-radius: 12px !important;
+  box-shadow: 0 8px 18px -10px rgba(15, 27, 61, 0.45);
+}
+#archive .article-sort-item-title {
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.4s var(--conan-ease);
+}
+#archive .article-sort-item-title:hover {
+  color: var(--conan-red);
+  transform: translateX(8px);
+}
+#archive .article-sort-item-time {
+  color: var(--conan-text-soft);
+  font-family: var(--conan-mono);
+}
+
+/* Tag cloud page */
+.tag-cloud-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+.tag-cloud-list a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 20px;
+  border: 1px solid rgba(30, 58, 138, 0.16);
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.06);
+  color: var(--conan-blue);
+  font-weight: 500;
+  transition: transform 0.4s var(--conan-ease), background 0.3s ease, color 0.3s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+}
+[data-theme='dark'] .tag-cloud-list a {
+  border-color: rgba(140, 175, 255, 0.2);
+  background: rgba(140, 175, 255, 0.07);
+  color: #b8ceff;
+}
+.tag-cloud-list a:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark));
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(215, 38, 61, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer — midnight navy with Conan silhouette
+   -------------------------------------------------------------------------- */
+#footer {
+  position: relative;
+  margin-top: 24px;
+  border-top: 1px solid rgba(245, 185, 66, 0.18);
+  background-color: #0a1330 !important;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(59, 111, 212, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(215, 38, 61, 0.16), transparent 44%),
+    linear-gradient(140deg, #0a1330 0%, #0f1b3d 48%, #151a3a 76%, #261323 100%) !important;
+  overflow: hidden;
+}
+#footer::after {
+  content: '';
+  position: absolute;
+  right: 2%;
+  bottom: -14px;
+  width: 190px;
+  height: 250px;
+  background: url('/img/conan-artwork.png') no-repeat center bottom / contain;
+  opacity: 0.1;
+  filter: grayscale(1) brightness(2.4);
+  pointer-events: none;
+}
+#footer .footer-other {
+  position: relative;
+  z-index: 1;
+  padding: 46px 20px 38px;
+}
+#footer .footer-copyright {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.82em;
+  letter-spacing: 0.03em;
+}
+#footer .footer-copyright a {
+  color: rgba(255, 255, 255, 0.68);
+}
+#footer .footer-copyright a:hover,
+#footer a:hover {
+  color: var(--conan-gold);
+}
+
+/* --------------------------------------------------------------------------
+   11. Right-side floating buttons
+   -------------------------------------------------------------------------- */
+#rightside {
+  bottom: 34px;
+}
+#rightside.rightside-show {
+  opacity: 1;
+}
+#rightside > div > button,
+#rightside > div > a {
+  width: 44px !important;
+  height: 44px !important;
+  margin-bottom: 10px !important;
+  border: 1px solid var(--conan-border);
+  border-radius: 50% !important;
+  background-color: var(--conan-card) !important;
+  color: var(--conan-blue) !important;
+  font-size: 16px;
+  line-height: 44px !important;
+  box-shadow: var(--conan-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.45s var(--conan-ease), background 0.3s ease, color 0.3s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+}
+[data-theme='dark'] #rightside > div > button,
+[data-theme='dark'] #rightside > div > a {
+  color: #c9dbff !important;
+}
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--conan-red), var(--conan-red-dark)) !important;
+  color: #ffffff !important;
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 26px -10px rgba(215, 38, 61, 0.7);
+}
+#go-up i::before {
+  content: '\f002';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+}
+#go-up .scroll-percent {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* --------------------------------------------------------------------------
+   12. Search dialog
+   -------------------------------------------------------------------------- */
+.search-dialog {
+  border: 1px solid var(--conan-border);
+  border-radius: 22px !important;
+  background: var(--search-bg) !important;
+  box-shadow: var(--conan-shadow-lg) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  overflow: hidden;
+}
+.search-dialog .search-nav {
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--conan-border);
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.search-dialog .search-nav .search-close-button:hover {
+  color: var(--conan-red);
+}
+.search-dialog .local-search-input input,
+.search-dialog #algolia-search-input input {
+  padding: 10px 18px;
+  border: 2px solid rgba(30, 58, 138, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--search-input-color);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.search-dialog .local-search-input input:focus,
+.search-dialog #algolia-search-input input:focus {
+  border-color: var(--conan-red);
+  box-shadow: 0 0 0 4px rgba(215, 38, 61, 0.12);
+}
+.search-dialog .search-result-list {
+  margin-top: 10px;
+}
+.search-dialog .search-result-list .local-search-hit-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background 0.25s ease, transform 0.3s var(--conan-ease);
+}
+.search-dialog .search-result-list .local-search-hit-item:hover {
+  background: rgba(30, 58, 138, 0.06);
+}
+.search-dialog .search-result-list .search-result-title {
+  color: var(--text-highlight-color);
+  font-family: var(--conan-serif);
+  font-weight: 700;
+}
+.search-dialog .search-keyword {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: rgba(245, 185, 66, 0.35);
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   13. Conan mascot + click ripple
+   -------------------------------------------------------------------------- */
+#conan-mascot {
+  position: fixed;
+  bottom: 16px;
+  left: 22px;
+  z-index: 85;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  cursor: default;
+  user-select: none;
+  opacity: 0.94;
+  transition: opacity 0.3s ease;
+}
+#conan-mascot:hover {
+  opacity: 1;
+}
+#conan-mascot img {
+  display: block;
+  width: auto;
+  height: 138px;
+  border: none;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 18px rgba(8, 14, 34, 0.38));
+  animation: conan-float 5.5s ease-in-out infinite;
+  transform-origin: bottom center;
+  transition: transform 0.5s var(--conan-ease);
+  pointer-events: none;
+}
+#conan-mascot:hover img {
+  animation-play-state: paused;
+  transform: translateY(-6px) rotate(-3deg) scale(1.04);
+}
+@media (min-width: 1024px) {
+  #conan-mascot {
+    display: flex;
+  }
+}
+
+.conan-click-ring {
+  position: fixed;
+  z-index: 9998;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--conan-gold);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: conan-ring 0.65s var(--conan-ease) forwards;
+}
+.conan-click-ring::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 2px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--conan-gold);
+  transform: rotate(-45deg);
+}
+
+
+/* --------------------------------------------------------------------------
+   14. Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes conan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes conan-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes conan-bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  60% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes conan-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes conan-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes conan-ring {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2) rotate(18deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  #aside-content .sticky_layout {
+    top: auto !important;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --conan-nav-h: 56px;
+  }
+  #nav {
+    padding: 0 16px;
+  }
+  #nav #blog-info .site-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 9px;
+  }
+  #nav #blog-info .site-name {
+    font-size: 1.08em;
+  }
+  #nav #menus {
+    gap: 0;
+  }
+  #nav .menus_items {
+    display: none;
+  }
+  #nav #toggle-menu {
+    display: inline-block !important;
+  }
+  #nav #toggle-menu .site-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  html:not([data-theme='dark']) #nav.conan-scrolled #toggle-menu .site-page {
+    background: rgba(30, 58, 138, 0.06);
+  }
+  #nav #search-button .search span {
+    display: none;
+  }
+  #nav #search-button .search {
+    padding: 8px 10px;
+  }
+
+  #page-header.full_page {
+    min-height: 580px;
+    background-position: 74% center;
+  }
+  #page-header.full_page::before {
+    background-image:
+      linear-gradient(180deg, rgba(5, 10, 26, 0.72) 0%, rgba(7, 14, 36, 0.62) 42%, rgba(7, 14, 36, 0.28) 70%, rgba(4, 8, 22, 0.7) 100%) !important;
+  }
+  #page-header.full_page #site-info {
+    top: 44%;
+    padding: 0 22px !important;
+  }
+  #page-header.full_page #site-title {
+    max-width: 100%;
+    font-size: clamp(1.9rem, 9.2vw, 3rem) !important;
+    overflow-wrap: break-word;
+  }
+  #page-header.full_page #site-title::after {
+    margin-top: 16px;
+    width: 68px;
+    height: 4px;
+  }
+  #page-header.full_page #site-subtitle {
+    margin-top: 12px;
+    font-size: 1rem !important;
+  }
+  #page-header.full_page #site_social_icons {
+    margin-top: 16px !important;
+  }
+  #page-header.full_page #site_social_icons .social-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  #page-header.post-bg,
+  #page-header.not-home-page {
+    height: 320px;
+  }
+  #page-header #post-info .post-title {
+    font-size: 1.65rem;
+  }
+
+  .layout {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  #recent-posts .recent-post-item .post_cover {
+    height: 19em !important;
+  }
+  #recent-posts .recent-post-item > .recent-post-info {
+    min-height: 19em !important;
+    padding: 24px 22px !important;
+  }
+  #recent-posts .recent-post-info > .content {
+    -webkit-line-clamp: 2;
+  }
+  #article-container {
+    font-size: 0.97rem;
+    line-height: 1.85;
+  }
+  #footer::after {
+    width: 120px;
+    height: 160px;
+    opacity: 0.08;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html.conan-js .conan-reveal {
+    opacity: 1;
+    transform: none;
+  }
+  #conan-progress {
+    display: none;
+  }
+}
