@@ -276,7 +276,12 @@
     var mascot = document.createElement('div');
     mascot.id = 'conan-mascot';
     mascot.setAttribute('aria-hidden', 'true');
-    mascot.innerHTML = '<img src="/img/conan-render.png" alt="" draggable="false">';
+    var script = document.currentScript || document.querySelector('script[src*="conan-theme.js"]');
+    var base = '/';
+    if (script && script.src) {
+      base = script.src.replace(/js\/conan-theme\.js(\?.*)?$/, '');
+    }
+    mascot.innerHTML = '<img src="' + base + 'img/conan-render.png" alt="" draggable="false">';
     document.body.appendChild(mascot);
   }
 
